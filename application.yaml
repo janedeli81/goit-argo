@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: mlflow-app
+  namespace: infra-tools
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/janedeli81/goit-argo.git
+    targetRevision: HEAD
+    path: helm/mlflow
+    helm:
+      valueFiles:
+        - values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: application
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
