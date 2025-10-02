@@ -1,0 +1,17 @@
+backendStore:
+  database:
+    type: sqlite
+
+defaultArtifactRoot: /mnt/mlflow
+
+service:
+  type: ClusterIP
+
+extraArgs:
+  - "--dev"
+
+rbac:
+  create: true
+
+server:
+  timeout: 600
